@@ -1,0 +1,17 @@
+
+<div class="container mt-4">
+  <div class="row justify-content-start">
+    @for (product of products; track $index) {
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm h-100">
+        <img [src]="product.imageURL" class="card-img-top img-fluid">
+        <div class="card-body">
+          <h5 class="card-title">{{ product.title }}</h5>
+          <p class="card-text text-muted">{{ product.description }}</p>
+          <h6 class="text-primary mb-3">${{ product.price }}</h6>
+        </div>
+      </div>
+    </div>
+    }
+  </div>
+</div>

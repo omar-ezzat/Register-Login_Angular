@@ -1,0 +1,54 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg rounded-4">
+        <div class="card-body p-4">
+          <h3 class="text-center mb-4">Add Product</h3>
+
+          <form [formGroup]="prodForm">
+            <div class="mb-3">
+              <label class="form-label">Product Name</label>
+              <input type="text" class="form-control" placeholder="Enter product name" name="name"
+                formControlName="title">
+              @if ( titleValid.invalid && titleValid.touched) {
+              <p class="text-danger">Name not valid</p>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Product Image URL</label>
+              <input type="text" class="form-control" placeholder="Enter image link" name="imgURL"
+                formControlName="imageURL">
+                @if (imagValid.invalid && imagValid.touched) {
+              <p class="text-danger">image URL not valid</p>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Price</label>
+              <input type="number" class="form-control" placeholder="Enter price" name="price" formControlName="price">
+              @if (priceValid.invalid && priceValid.touched) {
+              <p class="text-danger">Price not valid</p>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <textarea class="form-control" rows="3" placeholder="Enter product description" name="desc"
+                formControlName="description"></textarea>
+                @if (descValid.invalid && descValid.touched) {
+              <p class="text-danger">description not valid</p>
+              }
+            </div>
+            <button type="button" class="btn btn-primary w-100" (click)="addprod()">
+              Add Product
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

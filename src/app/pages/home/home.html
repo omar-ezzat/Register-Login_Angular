@@ -1,0 +1,28 @@
+<!-- Slideshow container -->
+<div class="slideshow-container">
+
+    <!-- Full-width images with number and caption text -->
+    <div class="mySlides">
+        <div class="numbertext">{{currentImageIndex+1}}/ 4</div>
+        <img class="fadeImage" [src]="imgScr" style="width:100%">
+        <div class="text">{{Caption}}</div>
+    </div>
+
+    <a class="prev" (click)="previousImage()">&#10094;</a>
+    <a class="next" (click)="nextImage()">&#10095;</a>
+</div>
+<br>
+
+<div style="text-align:center">
+    <span class="dot" [ngClass]="{'active': currentIndex === 0}" (click)="dirChange(0, $event)"></span>
+    <span class="dot" [ngClass]="{'active': currentIndex === 1}" (click)="dirChange(1, $event)"></span>
+    <span class="dot" [ngClass]="{'active': currentIndex === 2}" (click)="dirChange(2, $event)"></span>
+    <span class="dot" [ngClass]="{'active': currentIndex === 3}" (click)="dirChange(3, $event)"></span>
+</div>
+
+<div style="text-align:center">
+    <button class="button-18 start" role="button" (click)="startSlidShow()">Start slidshow</button>
+
+    <button class="button-18 stop" role="button" (click)="stopSlidShow()">Stop slidshow</button>
+
+</div>
